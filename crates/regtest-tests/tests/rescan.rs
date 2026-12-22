@@ -5,7 +5,8 @@
 //! funds parked further out stay unseen. `rescan` finds them, here against a
 //! real node.
 
-#![cfg(test)]
+#![cfg(all(test, unix))]
+#![allow(clippy::expect_used, clippy::unwrap_used)]
 
 mod common;
 use common::{confirm, derived_address, fund, open, start};

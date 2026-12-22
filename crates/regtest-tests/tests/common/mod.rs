@@ -71,7 +71,11 @@ impl Electrs {
                 Err(_) if start.elapsed() < Duration::from_secs(30) => {
                     std::thread::sleep(Duration::from_millis(200));
                 }
-                Err(err) => return Err(err.into()),
+                Err(err) => {
+                    let _ = process.kill();
+                    let _ = process.wait();
+                    return Err(err.into());
+                }
             }
         };
 

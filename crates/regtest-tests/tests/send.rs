@@ -7,7 +7,8 @@
 
 // Only ever compiled as a test. Saying so lets clippy's test exemption
 // reach the helpers here, not just the #[test] functions.
-#![cfg(test)]
+#![cfg(all(test, unix))]
+#![allow(clippy::expect_used, clippy::unwrap_used)]
 
 use std::sync::{Arc, Mutex};
 
