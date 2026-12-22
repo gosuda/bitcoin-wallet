@@ -1,6 +1,6 @@
 //! End-to-end wallet flow against a real node.
 //!
-//! `bdk_testenv` starts `bitcoind` plus an `electrs` serving the Esplora HTTP
+//! The harness starts `bitcoind` plus an `electrs` serving the Esplora HTTP
 //! API, so the wallet talks to the same kind of backend it uses in production.
 //! This is the funded-send path that public faucets make hard to exercise:
 //! receive real coins, spend them, and read the result back out of the chain.
