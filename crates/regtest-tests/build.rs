@@ -10,10 +10,10 @@ const MACOS_SHA256: &str = "2d5ff149e8a2482d3658e9b386830dfc40c8fbd7c175ca7cbac5
 const DOWNLOAD_BASE: &str =
     "https://github.com/RCasatta/electrsd/releases/download/electrs_releases";
 
-fn artifact() -> (&'static str, &'static str) {
-    if cfg!(target_os = "linux") {
+fn artifact(target_os: &str) -> (&'static str, &'static str) {
+    if target_os == "linux" {
         (ARTIFACT, LINUX_SHA256)
-    } else if cfg!(target_os = "macos") {
+    } else if target_os == "macos" {
         (ARTIFACT_MACOS, MACOS_SHA256)
     } else {
         panic!("regtest harness has no pinned esplora electrs artifact for this platform")
@@ -61,12 +61,14 @@ fn download(destination: &Path, artifact: &str, expected: &str) -> anyhow::Resul
     if let Some(parent) = destination.parent() {
         std::fs::create_dir_all(parent)?;
     }
-    std::fs::write(destination, &output.stdout)?;
+    let temporary = destination.with_extension("tmp");
+    std::fs::write(&temporary, &output.stdout)?;
     #[cfg(unix)]
     {
         use std::os::unix::fs::PermissionsExt;
-        std::fs::set_permissions(destination, std::fs::Permissions::from_mode(0o755))?;
+        std::fs::set_permissions(&temporary, std::fs::Permissions::from_mode(0o755))?;
     }
+    std::fs::rename(&temporary, destination)?;
     Ok(())
 }
 
@@ -77,8 +79,16 @@ fn main() -> anyhow::Result<()> {
         println!("cargo:rustc-env=REGTEST_ESPLORA_ELECTRS={exe}");
         return Ok(());
     }
+    let target_os = std::env::var("CARGO_CFG_TARGET_OS").context("CARGO_CFG_TARGET_OS is unset")?;
+    if target_os != "linux" && target_os != "macos" {
+        println!("cargo:rustc-env=REGTEST_ESPLORA_ELECTRS=");
+        println!(
+            "cargo:warning=regtest electrs artifact is unavailable on this platform; Unix-only tests are disabled"
+        );
+        return Ok(());
+    }
 
-    let (artifact, expected) = artifact();
+    let (artifact, expected) = artifact(&target_os);
     let out_dir = PathBuf::from(std::env::var_os("OUT_DIR").context("OUT_DIR is unset")?);
     let destination = out_dir
         .join("esplora-electrs")

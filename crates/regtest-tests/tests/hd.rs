@@ -7,7 +7,8 @@
 //! fund two different receive addresses, spend, and check where the change
 //! landed.
 
-#![cfg(test)]
+#![cfg(all(test, unix))]
+#![allow(clippy::expect_used, clippy::unwrap_used)]
 
 mod common;
 use common::{build_payment, confirm, derived_address, fund, open, send, start};
