@@ -170,7 +170,7 @@ Each recipe in the [`justfile`](justfile) is a line or two over plain commands
 (`cargo test -p wallet-core`, `wasm-pack test --node crates/wallet-wasm`, …), so
 `just` itself is optional; [CONTRIBUTING.md](CONTRIBUTING.md) has the setup.
 
-`regtest-tests` downloads `bitcoind` and `electrs` on first build (via `bdk_testenv`) and
+`regtest-tests` downloads `bitcoind` and `electrs` on first build (through the `bitcoind` crate and a pinned Esplora `electrs` artifact) and
 drives the whole flow — receive, spend, fee bump, reopen from persisted state, and the HD
 account with its separate change keychain — so no faucet or Docker is needed.
 

@@ -29,7 +29,7 @@ run against a chain you control.
   or just kill `bitcoind`.
 - **Binaries**: set `BITCOIND` and `ELECTRS` to use your own. electrs must be
   Blockstream's Esplora fork (it serves the HTTP API the wallet speaks). The
-  ones `bdk_testenv` downloads on macOS are x86_64, so an Apple-silicon Mac
+  ones the regtest harness downloads on macOS are x86_64, so an Apple-silicon Mac
   needs Rosetta to run them.
 - **Exposure**: electrs listens on all interfaces so an emulator or phone can
   reach it. It only serves this throwaway chain, and the node's RPC stays on
