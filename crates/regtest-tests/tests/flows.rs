@@ -5,7 +5,8 @@
 //! bump and reopen; `hd.rs` the account layout and a passphrase's separate
 //! wallet.
 
-#![cfg(test)]
+#![cfg(all(test, unix))]
+#![allow(clippy::expect_used, clippy::unwrap_used)]
 
 use std::str::FromStr;
 
