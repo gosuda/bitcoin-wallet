@@ -20,8 +20,8 @@ first_executable() {
   done
 }
 
-bitcoind=${BITCOIND:-$(first_executable "$root"/target/debug/build/bitcoind-*/out/bitcoin/bitcoin-*/bin/bitcoind)}
-electrs=${ELECTRS:-$(first_executable "$root"/target/debug/build/electrsd-*/out/electrs/electrs_*_esplora_*/electrs)}
+bitcoind=${BITCOIND:-$(first_executable   "$root"/target/debug/build/bitcoind-*/out/bitcoin/bitcoin-*/bin/bitcoind   "$root"/target/debug/build/bitcoind/*/out/bitcoin/bitcoin-*/bin/bitcoind)}
+electrs=${ELECTRS:-$(first_executable   "$root"/target/debug/build/regtest-tests-*/out/esplora-electrs/electrs_*_esplora_*/electrs   "$root"/target/debug/build/regtest-tests/*/out/esplora-electrs/electrs_*_esplora_*/electrs)}
 if [[ ! -x "$bitcoind" || ! -x "$electrs" ]]; then
   echo "error: need an executable bitcoind and electrs (have '${bitcoind:-none}' and '${electrs:-none}');" \
     "run 'cargo test -p regtest-tests --no-run' or set BITCOIND and ELECTRS" >&2
