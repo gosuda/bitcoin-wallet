@@ -279,7 +279,7 @@ Branch `round-2-ci-and-supply-chain`. The repository stops checking less than it
   (removed), `rust.yml` · **admin** for the alert dismissals
       why: only advisories are checked today — no licence allow-list, no duplicate or wildcard
       bans, no source restriction; the three rustls-webpki Dependabot alerts are the dev-only
-      0.101.7 reached through `minreq` → `bitcoind`/`electrsd` → `bdk_testenv`, already
+      0.101.7 reached through `minreq` in the old `bdk_testenv` download chain, already
       explained in the ignore list but not on GitHub · done: 2026-09-28 — `deny.toml` checks
       all four: the five vulnerability ignores migrated with reasons and their GHSA ids (looked
       up, not guessed: -0104/-0099/-0098 are GHSA-82j2/-xgp8/-965h; the quick-xml pair has
