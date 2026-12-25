@@ -67,13 +67,17 @@ let ready: Promise<void> | null = null;
 
 /** Instantiates the module once. Every export below awaits this first. */
 function load(): Promise<void> {
-  ready ??= init({ module_or_path: wasmUrl })
+  if (ready) {
+    return ready;
+  }
+  const started = init({ module_or_path: wasmUrl })
     .then(() => undefined)
     .catch((e: unknown) => {
       ready = null;
       throw e;
     });
-  return ready;
+  ready = started;
+  return started;
 }
 
 /** An open wallet. Every chain operation runs here, in the webview. */
