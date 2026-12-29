@@ -23,6 +23,11 @@ env:
 
 # Each job's `name` is a required check in docs/rulesets/main.json. Rename or
 # drop one only together with that list, or every pull request waits forever.
+#
+# Pull-request caches are scoped to their ephemeral merge ref. Let pull requests
+# restore the main cache, but save Rust artifacts only from main pushes; otherwise
+# each matrix lane writes another several-hundred-MiB copy per pull request and
+# the repository cache evicts the reusable entries.
 jobs:
   core:
     name: wallet-core (${{ matrix.os }})
@@ -39,6 +44,8 @@ jobs:
         with:
           components: rustfmt, clippy
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
+        with:
+          save-if: ${{ github.event_name == 'push' }}
       - run: cargo fmt --all --check
         if: runner.os == 'Linux'
       - run: cargo clippy -p wallet-core -p wallet-cli --all-targets -- -D warnings
@@ -76,6 +83,8 @@ jobs:
         with:
           components: clippy
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
+        with:
+          save-if: ${{ github.event_name == 'push' }}
       - run: cargo clippy -p regtest-tests --all-targets -- -D warnings
       # bdk_testenv downloads bitcoind and electrs (with the Esplora HTTP API)
       # on first build, so no services or Docker are needed here.
@@ -102,6 +111,8 @@ jobs:
           components: clippy
           targets: wasm32-unknown-unknown
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
+        with:
+          save-if: ${{ github.event_name == 'push' }}
       - run: cargo clippy -p wallet-core --target wasm32-unknown-unknown --no-default-features --features backend-esplora --all-targets -- -D warnings
       - run: cargo clippy -p wallet-wasm --target wasm32-unknown-unknown --all-targets -- -D warnings
       - uses: ./.github/actions/wasm-core
@@ -143,6 +154,8 @@ jobs:
           components: clippy
           targets: ${{ matrix.target }}
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
+        with:
+          save-if: ${{ github.event_name == 'push' }}
 
       # The NDK names its compiler wrappers with the API level, so cc-rs cannot
       # find `aarch64-linux-android-clang` on its own. `tauri android build`
@@ -170,6 +183,8 @@ jobs:
           components: clippy
           targets: wasm32-unknown-unknown
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
+        with:
+          save-if: ${{ github.event_name == 'push' }}
       # Tauri's Linux build needs the webkit stack.
       - name: Install Linux build dependencies
         run: |
