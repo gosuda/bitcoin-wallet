@@ -59,7 +59,7 @@ jobs:
       - name: Every copy of the version agrees
         if: runner.os == 'Linux'
         run: scripts/check-version.sh
-      - uses: taiki-e/install-action@893d6ee8d714b6c7dfe2bcd94e5759e9a7958a7e # v2
+      - uses: taiki-e/install-action@fa9a24974447b01f323a039fb99616ba813a2037 # v2
         if: runner.os == 'Linux'
         with:
           tool: just
@@ -98,7 +98,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       # Advisories, licences, bans and sources, with every exception and its
       # reason in deny.toml.
-      - uses: EmbarkStudios/cargo-deny-action@81891abc19297b21343b15ef67dc61e4aea74fda # v2
+      - uses: EmbarkStudios/cargo-deny-action@bb119f768ea239e765aeaef5769558d4f21213aa # v2
 
   wasm:
     name: wallet-core + wallet-wasm (wasm32)
@@ -119,7 +119,7 @@ jobs:
       # Compiling proves nothing about what JS receives: these run the bindings
       # and the wasm-only deadline race in Node, with the wasm-core action's
       # wasm-pack, on the apps job's Node rather than the image's default.
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with:
           node-version-file: .nvmrc
       - run: wasm-pack test --node crates/wallet-wasm
